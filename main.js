@@ -8,7 +8,9 @@ const WORDS = ALL_WORDS.filter(word => !CONFLICT_WORDS.includes(word))
 
 /** @type {Record<string, string>} */
 const SYMBOLS = {
+	"": "",
 	"71": ".",
+	"717": "!",
 	"72": ":",
 	"73": "\n",
 	"74": "\\[",
@@ -41,10 +43,13 @@ for(let word of WORDS) {
 }
 
 /** @param {string} key */
-const decodeWord = key => dict[key] ? ' ' + dict[key] : (SYMBOLS[key] || "(?)")
+const decodeWord = key => dict[key] ? ' ' + dict[key] : (SYMBOLS[key] || ` <<${key}>>`)
 
 /** @param {string} text */
-const decodeText = text => text.trim().split('0').map(key => decodeWord(key)).join('').trim()
+const decodeText = text => text.trim().split('0')
+	.filter(key => key)
+	.map(key => decodeWord(key))
+	.join('').trim()
 
 const result = decodeText(input)
 console.log(result)
